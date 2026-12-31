@@ -94,7 +94,7 @@ What works: speak to one person, give something first, invite rarely. One box wi
 We can do it for you: your name, your colors, your background, even your own stones.
 You get one file that works on your website.
 
-Write to Vlad: [threads.com/@tabatastyle](https://www.threads.com/@tabatastyle)
+Write to Vlad: [Threads @tabatastyle](https://www.threads.com/@tabatastyle) or [Telegram @touchbyvlad](https://t.me/touchbyvlad)
 
 ## For developers
 

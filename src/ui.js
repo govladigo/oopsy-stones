@@ -221,7 +221,8 @@ cv.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
 
 // ---------- sound ----------
 let ac;
-function wake() { if (ac) { if (ac.state === 'suspended') ac.resume().catch(() => {}); return; } try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch {} }
+function wake() { if (ac) { if (ac.state !== 'running') ac.resume().catch(() => {}); return; } try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch {} }
+for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, wake, true);      // an iPhone lets the sound in only when the finger goes up, and takes it away after a call or another app
 function tone(f, v, d, type = 'sine', when = 0) { if (!ac) return; const o = ac.createOscillator(), a = ac.createGain(), n = ac.currentTime + when; o.type = type; o.frequency.value = f; a.gain.setValueAtTime(v, n); a.gain.exponentialRampToValueAtTime(.0001, n + d); o.connect(a).connect(ac.destination); o.start(n); o.stop(n + d); }
 const pluck = (f, v = .1) => tone(f, v, .5);
 // a soft far hum, much quieter than a stone
