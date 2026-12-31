@@ -28,14 +28,29 @@ window.MY = {
     spots: ["#DCE5D3", "#F0D9CC", "#DCDDEB"],   // soft shapes that breathe, up to three
   },
 
-  // A few words after a fall: up to 80 letters. button and url together, or neither of them.
-  // Write  boxes: []  and there will be no words at all.
-  boxes: [
-    { text: "Drop your shoulders. Now breathe out slowly." },
-    { text: "Tired head? Come and rest.", button: "Book a visit", url: "https://example.com/book" },
-    { text: "Look away from the screen for a moment. Find something green." },
+  stone: "#A9B0A4",                   // the big stone at the bottom, the one that carries the whole tower
+
+  // Your kind words after a game. As many lines as you like, up to 80 letters each.
+  // They come one by one, and tomorrow they go on from the same place.
+  words: [
+    "Drop your shoulders. Now breathe out slowly.",
+    "Look away from the screen. Find something green.",
+    "It fell. That's all right. You can begin again.",
+    "Unclench your jaw. Yes, right now.",
+    "Put a hand on your belly. Feel it move.",
+    "Feel your feet on the floor.",
+    "You don't have to hurry. Nobody is counting.",
+    "Take a sip of water. The stones will wait.",
   ],
-  every: 3,                           // words after every third fall. 1 = after each one
+
+  // One gift with a button: a discount, a breathing audio, a free first visit.
+  // No gift? Write  gift: null
+  gift: {
+    text: "You found it! Your own gift could be here.",
+    button: "Put yours",
+    url: "https://github.com/govladigo/oopsy-stones#add-your-own-words-and-one-gift",
+    every: 3,                         // on every third game. You decide how often, 1 = after each one
+  },
 
   credit: true,                       // the tiny line at the bottom, "© Oopsy World · open source". Keep it if you like the game
 };
@@ -53,7 +68,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #top{position:absolute;top:calc(150px*var(--k));left:0;width:100%;padding:0 calc(70px*var(--k));display:flex;flex-direction:column;align-items:center;gap:calc(16px*var(--k))}
 #say,#sub{margin:0;font-weight:400;font-size:max(16px,calc(50px*var(--k)));line-height:1.45;color:var(--soft);white-space:pre-line}#say{animation:fade .5s ease-out}
 #say.big,#box p{margin:0;font-size:max(20px,calc(68px*var(--k)));line-height:1.4;color:var(--ink);text-wrap:balance}
-#box{animation:fade .9s .2s ease-out backwards}#box a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:max(16px,calc(50px*var(--k)));color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+#box p{animation:mist 2.2s .5s ease-out backwards}#box a{animation:mist 1.8s 1.6s ease-out backwards;pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:max(16px,calc(50px*var(--k)));color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 button,#other,#lab{pointer-events:auto;font:inherit;color:var(--ink);cursor:pointer;border:0;background:none;touch-action:manipulation}
 #btns{position:absolute;bottom:calc(150px*var(--k));left:0;width:100%;display:flex;justify-content:center;align-items:flex-start;gap:calc(24px*var(--k));animation:fade .5s ease-out}
 #btns button{width:max(82px,calc(232px*var(--k)));padding:0;font-size:max(13px,calc(37px*var(--k)));line-height:1.3;color:var(--soft);white-space:nowrap}
@@ -66,8 +81,10 @@ button,#other,#lab{pointer-events:auto;font:inherit;color:var(--ink);cursor:poin
 #how{position:absolute;bottom:calc(537px*var(--k));transform:translate(-50%,50%);width:44px;height:44px;padding:0;display:grid;place-items:center}[data-state=friend] #how{bottom:calc(412px*var(--k))}#how svg{width:max(15px,calc(42px*var(--k)));height:auto;fill:none;stroke:var(--soft);stroke-width:1.7;stroke-linecap:round}
 #toast{position:absolute;left:50%;top:calc(620px*var(--k));transform:translateX(-50%);background:rgba(255,255,255,.94);color:#2B2635;border-radius:999px;padding:10px 20px;font-size:15px;white-space:nowrap}
 #help{border:0;border-radius:28px;padding:28px 24px 18px;max-width:320px;background:#fff;color:#2B2635;text-align:center;font-size:17px;line-height:1.5}#help::backdrop{background:rgba(43,38,53,.28)}#help p{margin:0 0 16px;text-wrap:balance}#help button{background:#F0ECE4;color:#2B2635;border-radius:999px;height:50px;padding:0 34px;font-size:18px}
-#other,#lab,#site,#made,#source{display:block;padding:9px;font-size:15px;color:#6A6275}#help button+a:not([hidden]){margin-top:8px}#site{color:#2B2635}
+#other,#lab,#site,#gift a{display:block;padding:9px;font-size:15px;color:#6A6275}#help button+a:not([hidden]){margin-top:8px}#site,#gift a{color:#2B2635}#gift{margin:18px 0 6px}#help #gift p{font-size:16px;margin:0;color:#2B2635}
+#help #from{margin:18px 0 0;font-size:12px;line-height:1.1;color:#6A6275}#from a{color:inherit;text-decoration:none;padding:14px 0;display:inline-block}
 @keyframes fade{from{opacity:0}}
+@keyframes mist{from{opacity:0;filter:blur(9px)}}
 @keyframes beat{50%{transform:scale(1.35)}}
 button:focus-visible{outline:3px solid #B9623B;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -82,7 +99,7 @@ button:focus-visible{outline:3px solid #B9623B;outline-offset:4px}
 <button id="talk" aria-label="What should we improve?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500C6.800 3.500 2.800 7 2.800 11.300c0 2.500 1.300 4.600 3.300 6L5.500 21l4-2.200c.8.200 1.600.300 2.500.300 5.200 0 9.200-3.500 9.200-7.800S17.200 3.500 12 3.500Z"/></svg></button>
 <button id="to" aria-label="Send to a friend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4"/><path d="M5 12.500V19h14v-6.500"/></svg></button></div>
 <div id="toast" role="status" hidden></div></div>
-<dialog id="help"><p>Drag the stone over the tower and let go. If one touches the ground, it’s over.</p><p>Back gives you the last stone again. Three times a game.</p><p>Tap the background to change it. The lines breathe: in 4, out 6.</p><button>Got it</button><a id="other" href="/half?s=stones">Try another game</a><a id="lab" href="/lab/03?from=game">See our tower cartoon</a><a id="site" target="_blank" rel="noopener" hidden></a><a id="made" href="https://oopsy.world/stones" target="_blank" rel="noopener" hidden>made with oopsy.world</a><a id="source" href="https://github.com/govladigo/oopsy-stones" target="_blank" rel="noopener">open source: make your own</a></dialog>
+<dialog id="help"><p>Drag the stone over the tower and let go. If one touches the ground, it’s over.</p><p>Back gives you the last stone again. Three times a game.</p><p>Tap the background to change it. The lines breathe: in 4, out 6.</p><button>Got it</button><div id="gift" hidden><p></p><a target="_blank" rel="noopener"></a></div><a id="other" href="/half?s=stones">Try another game</a><a id="lab" href="/lab/03?from=game">See our tower cartoon</a><a id="site" target="_blank" rel="noopener" hidden></a><p id="from">© <a href="https://oopsy.world" target="_blank" rel="noopener">Oopsy World</a> · <a href="https://github.com/govladigo/oopsy-stones" target="_blank" rel="noopener">open source</a></p></dialog>
 <script>(function(global,factory){typeof exports==="object"&&typeof module!=="undefined"?factory(exports):typeof define==="function"&&define.amd?define(["exports"],factory):(global=typeof globalThis!=="undefined"?globalThis:global||self,factory(global.planck={}))})(this,(function(exports2){"use strict";
 /**
  * Planck.js v1.4.2
@@ -126,7 +143,7 @@ button:focus-visible{outline:3px solid #B9623B;outline-offset:4px}
 // Stones and physics. Shared by the page and by the level checker (check.js).
 // World: pixels, y grows downwards, (0,0) is the middle of the ground line.
 const PACK = globalThis.PACK || null;    // another set on the same engine (packs/…): pictures and words. None = the stones
-const FACE = globalThis.FACE || { col: '#A9B0A4', deco: [['belt', [[-.5, -1.6], [-.42, -.3], [-.52, .4], [-.4, 1.6]], 22], ['spot', .5, -.2, .04, .07]] };      // how the big stone at the bottom is painted. Its form never changes: links to towers depend on it
+const FACE = globalThis.FACE || { col: /^#[0-9a-f]{6}$/i.test((globalThis.MY || {}).stone) ? globalThis.MY.stone : '#A9B0A4', deco: [['belt', [[-.5, -1.6], [-.42, -.3], [-.52, .4], [-.4, 1.6]], 22], ['spot', .5, -.2, .04, .07]] };      // how the big stone at the bottom is painted. Its form never changes: links to towers depend on it
 const PX = 100;                       // pixels in one physics metre
 
 const signPow = (v, p) => Math.sign(v) * Math.abs(v) ** p;
@@ -612,14 +629,20 @@ function tick(dt) {
   fly(dt);
   if (state === 'fall' && u > (cam > 40 ? 1.5 : 1)) over();
 }
-// ---------- the owner's box (settings.js): a few warm words after a fall, sometimes with one link. Never during the game, never over the buttons ----------
-let roof = 520, falls = 0; const BOXES = MY && Array.isArray(MY.boxes) ? MY.boxes.filter(b => b && b.text) : [], EVERY = MY ? Math.max(1, Math.round(+MY.every) || 3) : 1;
-const web = u => /^(https?:|mailto:|tel:)/i.test(u) ? u : 'https://' + u;
+// ---------- the owner's words and one gift (settings.js), after a fall. Never during the game, never over the buttons ----------
+let roof = 520, plays = +mem(GAME.key + '-plays') || 0, turn = +mem(GAME.key + '-word') || 0, said = null;      // games are counted across visits, so "play three times" is always true
+const cut = (s, m) => [...String(s)].slice(0, m).join(''), WORDS = MY && Array.isArray(MY.words) ? MY.words.filter(s => typeof s === 'string' && s.trim()) : [], GIFT = MY && MY.gift && MY.gift.text ? MY.gift : null, EVERY = GIFT ? Math.max(1, Math.round(+GIFT.every) || 3) : 0;
+const web = u => /^(https?:|mailto:|tel:)/i.test(u) ? u : 'https://' + u, mark = GIFT ? GIFT.text + '|' + (GIFT.url || '') : '';
+function words(e, b) { const a = e.querySelector('a'); e.querySelector('p').textContent = cut(b.text, 80); a.hidden = !(b.button && b.url); if (!a.hidden) { a.textContent = cut(b.button, 24) + ' →'; a.href = web(String(b.url)); } }
+const found = () => { if (GIFT && mem(GAME.key + '-gift') === mark) { words($('gift'), GIFT); $('gift').hidden = false; } };      // a gift once found stays in the (i) window; a new gift has to be found again
 function box() {
-  if (!BOXES.length || falls++ % EVERY) return; const i = (+mem(GAME.key + '-box') || 0) % BOXES.length, b = BOXES[i], e = $('box'), a = e.querySelector('a'), from = performance.now(); mem(GAME.key + '-box', i + 1);
-  e.querySelector('p').textContent = String(b.text).slice(0, 80); a.hidden = !(b.button && b.url); if (!a.hidden) { a.textContent = String(b.button).slice(0, 24) + ' →'; a.href = web(String(b.url)); }
-  a.onclick = q => { if (performance.now() - from < 600) q.preventDefault(); };      // the tap that dropped a stone must not open a page
-  e.hidden = false;
+  if (!MY) return;
+  if (!backs) {                       // Back goes on with the same game: it is not counted again and the words stay the same
+    mem(GAME.key + '-plays', ++plays); said = null;
+    if (GIFT && plays % EVERY === 0) { said = GIFT; mem(GAME.key + '-gift', mark); found(); } else if (WORDS.length) { said = { text: WORDS[turn++ % WORDS.length] }; mem(GAME.key + '-word', turn); }
+  }
+  if (!said) return; const from = performance.now(); words($('box'), said); $('box').hidden = false;
+  $('box').querySelector('a').onclick = q => { if (performance.now() - from < 1500) q.preventDefault(); };      // the tap that dropped a stone must not open a page
 }
 function over() {
   go('over'); tone(330, .12, .3); tone(247, .12, .5, 'sine', .16); if (!backs) count('end', Math.min(n, 99));      // the counter keeps clean towers, as before
@@ -633,10 +656,10 @@ let liked = mem(GAME.key + '-like') === '1'; const heart = () => $('like').setAt
 $('like').onclick = () => { liked = !liked; mem(GAME.key + '-like', liked ? '1' : '0'); heart(); wake(); if (liked) pluck(880, .1); count('like', liked ? 1 : 0); };
 $('talk').onclick = () => { if (window.askUs) askUs(GAME.key, GAME.picks, ok => { if (ok) chime(); }); };
 $('to').onclick = share; $('how').onclick = () => $('help').showModal(); $('help').onclick = e => { if (e.target === $('help') || e.target.closest('button')) $('help').close(); }; $('other').hidden = !VOTE_URL;
-if (document.fonts) document.fonts.load('400 20px Pop').then(size, () => {}); if (PACK) $('foot').textContent = '© Oopsy World';
+if (document.fonts) document.fonts.load('400 20px Pop').then(size, () => {}); if (PACK) $('foot').textContent = $('from').textContent = '© Oopsy World'; found();
 if (MY) {                             // no counters and no letters to us in somebody's own copy: nothing is sent anywhere
   for (const i of ['like', 'talk', 'lab']) $(i).hidden = true;
-  if (MY.link) { $('site').hidden = false; $('site').textContent = NAME || MY.link; $('site').href = web(String(MY.link)); } $('foot').hidden = $('made').hidden = $('source').hidden = MY.credit === false;
+  if (MY.link) { $('site').hidden = false; $('site').textContent = NAME || MY.link; $('site').href = web(String(MY.link)); } $('foot').hidden = $('from').hidden = MY.credit === false;
 }
 
 AIR.start(mem(GAME.key + '-air')); let prev = 0, opened = false; const challenged = !!unpack(ASKED.get('t'));

@@ -10,14 +10,29 @@ window.MY = {
     spots: ["#DCE5D3", "#F0D9CC", "#DCDDEB"],   // soft shapes that breathe, up to three
   },
 
-  // A few words after a fall: up to 80 letters. button and url together, or neither of them.
-  // Write  boxes: []  and there will be no words at all.
-  boxes: [
-    { text: "Drop your shoulders. Now breathe out slowly." },
-    { text: "Tired head? Come and rest.", button: "Book a visit", url: "https://example.com/book" },
-    { text: "Look away from the screen for a moment. Find something green." },
+  stone: "#A9B0A4",                   // the big stone at the bottom, the one that carries the whole tower
+
+  // Your kind words after a game. As many lines as you like, up to 80 letters each.
+  // They come one by one, and tomorrow they go on from the same place.
+  words: [
+    "Drop your shoulders. Now breathe out slowly.",
+    "Look away from the screen. Find something green.",
+    "It fell. That's all right. You can begin again.",
+    "Unclench your jaw. Yes, right now.",
+    "Put a hand on your belly. Feel it move.",
+    "Feel your feet on the floor.",
+    "You don't have to hurry. Nobody is counting.",
+    "Take a sip of water. The stones will wait.",
   ],
-  every: 3,                           // words after every third fall. 1 = after each one
+
+  // One gift with a button: a discount, a breathing audio, a free first visit.
+  // No gift? Write  gift: null
+  gift: {
+    text: "You found it! Your own gift could be here.",
+    button: "Put yours",
+    url: "https://github.com/govladigo/oopsy-stones#add-your-own-words-and-one-gift",
+    every: 3,                         // on every third game. You decide how often, 1 = after each one
+  },
 
   credit: true,                       // the tiny line at the bottom, "© Oopsy World · open source". Keep it if you like the game
 };

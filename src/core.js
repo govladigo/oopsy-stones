@@ -1,7 +1,7 @@
 // Stones and physics. Shared by the page and by the level checker (check.js).
 // World: pixels, y grows downwards, (0,0) is the middle of the ground line.
 const PACK = globalThis.PACK || null;    // another set on the same engine (packs/…): pictures and words. None = the stones
-const FACE = globalThis.FACE || { col: '#A9B0A4', deco: [['belt', [[-.5, -1.6], [-.42, -.3], [-.52, .4], [-.4, 1.6]], 22], ['spot', .5, -.2, .04, .07]] };      // how the big stone at the bottom is painted. Its form never changes: links to towers depend on it
+const FACE = globalThis.FACE || { col: /^#[0-9a-f]{6}$/i.test((globalThis.MY || {}).stone) ? globalThis.MY.stone : '#A9B0A4', deco: [['belt', [[-.5, -1.6], [-.42, -.3], [-.52, .4], [-.4, 1.6]], 22], ['spot', .5, -.2, .04, .07]] };      // how the big stone at the bottom is painted. Its form never changes: links to towers depend on it
 const PX = 100;                       // pixels in one physics metre
 
 const signPow = (v, p) => Math.sign(v) * Math.abs(v) ** p;

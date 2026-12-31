@@ -262,14 +262,20 @@ function tick(dt) {
   fly(dt);
   if (state === 'fall' && u > (cam > 40 ? 1.5 : 1)) over();
 }
-// ---------- the owner's box (settings.js): a few warm words after a fall, sometimes with one link. Never during the game, never over the buttons ----------
-let roof = 520, falls = 0; const BOXES = MY && Array.isArray(MY.boxes) ? MY.boxes.filter(b => b && b.text) : [], EVERY = MY ? Math.max(1, Math.round(+MY.every) || 3) : 1;
-const web = u => /^(https?:|mailto:|tel:)/i.test(u) ? u : 'https://' + u;
+// ---------- the owner's words and one gift (settings.js), after a fall. Never during the game, never over the buttons ----------
+let roof = 520, plays = +mem(GAME.key + '-plays') || 0, turn = +mem(GAME.key + '-word') || 0, said = null;      // games are counted across visits, so "play three times" is always true
+const cut = (s, m) => [...String(s)].slice(0, m).join(''), WORDS = MY && Array.isArray(MY.words) ? MY.words.filter(s => typeof s === 'string' && s.trim()) : [], GIFT = MY && MY.gift && MY.gift.text ? MY.gift : null, EVERY = GIFT ? Math.max(1, Math.round(+GIFT.every) || 3) : 0;
+const web = u => /^(https?:|mailto:|tel:)/i.test(u) ? u : 'https://' + u, mark = GIFT ? GIFT.text + '|' + (GIFT.url || '') : '';
+function words(e, b) { const a = e.querySelector('a'); e.querySelector('p').textContent = cut(b.text, 80); a.hidden = !(b.button && b.url); if (!a.hidden) { a.textContent = cut(b.button, 24) + ' →'; a.href = web(String(b.url)); } }
+const found = () => { if (GIFT && mem(GAME.key + '-gift') === mark) { words($('gift'), GIFT); $('gift').hidden = false; } };      // a gift once found stays in the (i) window; a new gift has to be found again
 function box() {
-  if (!BOXES.length || falls++ % EVERY) return; const i = (+mem(GAME.key + '-box') || 0) % BOXES.length, b = BOXES[i], e = $('box'), a = e.querySelector('a'), from = performance.now(); mem(GAME.key + '-box', i + 1);
-  e.querySelector('p').textContent = String(b.text).slice(0, 80); a.hidden = !(b.button && b.url); if (!a.hidden) { a.textContent = String(b.button).slice(0, 24) + ' →'; a.href = web(String(b.url)); }
-  a.onclick = q => { if (performance.now() - from < 600) q.preventDefault(); };      // the tap that dropped a stone must not open a page
-  e.hidden = false;
+  if (!MY) return;
+  if (!backs) {                       // Back goes on with the same game: it is not counted again and the words stay the same
+    mem(GAME.key + '-plays', ++plays); said = null;
+    if (GIFT && plays % EVERY === 0) { said = GIFT; mem(GAME.key + '-gift', mark); found(); } else if (WORDS.length) { said = { text: WORDS[turn++ % WORDS.length] }; mem(GAME.key + '-word', turn); }
+  }
+  if (!said) return; const from = performance.now(); words($('box'), said); $('box').hidden = false;
+  $('box').querySelector('a').onclick = q => { if (performance.now() - from < 1500) q.preventDefault(); };      // the tap that dropped a stone must not open a page
 }
 function over() {
   go('over'); tone(330, .12, .3); tone(247, .12, .5, 'sine', .16); if (!backs) count('end', Math.min(n, 99));      // the counter keeps clean towers, as before
@@ -283,10 +289,10 @@ let liked = mem(GAME.key + '-like') === '1'; const heart = () => $('like').setAt
 $('like').onclick = () => { liked = !liked; mem(GAME.key + '-like', liked ? '1' : '0'); heart(); wake(); if (liked) pluck(880, .1); count('like', liked ? 1 : 0); };
 $('talk').onclick = () => { if (window.askUs) askUs(GAME.key, GAME.picks, ok => { if (ok) chime(); }); };
 $('to').onclick = share; $('how').onclick = () => $('help').showModal(); $('help').onclick = e => { if (e.target === $('help') || e.target.closest('button')) $('help').close(); }; $('other').hidden = !VOTE_URL;
-if (document.fonts) document.fonts.load('400 20px Pop').then(size, () => {}); if (PACK) $('foot').textContent = '© Oopsy World';
+if (document.fonts) document.fonts.load('400 20px Pop').then(size, () => {}); if (PACK) $('foot').textContent = $('from').textContent = '© Oopsy World'; found();
 if (MY) {                             // no counters and no letters to us in somebody's own copy: nothing is sent anywhere
   for (const i of ['like', 'talk', 'lab']) $(i).hidden = true;
-  if (MY.link) { $('site').hidden = false; $('site').textContent = NAME || MY.link; $('site').href = web(String(MY.link)); } $('foot').hidden = $('made').hidden = $('source').hidden = MY.credit === false;
+  if (MY.link) { $('site').hidden = false; $('site').textContent = NAME || MY.link; $('site').href = web(String(MY.link)); } $('foot').hidden = $('from').hidden = MY.credit === false;
 }
 
 AIR.start(mem(GAME.key + '-air')); let prev = 0, opened = false; const challenged = !!unpack(ASKED.get('t'));
