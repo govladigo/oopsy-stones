@@ -10,15 +10,15 @@ window.MY = {
     spots: ["#DCE5D3", "#F0D9CC", "#DCDDEB"],   // soft shapes that breathe, up to three
   },
 
-  // A small box after a fall: up to 80 letters. button and url together, or neither of them.
-  // Write  boxes: []  and there will be no boxes at all.
+  // A few words after a fall: up to 80 letters. button and url together, or neither of them.
+  // Write  boxes: []  and there will be no words at all.
   boxes: [
     { text: "Drop your shoulders. Now breathe out slowly." },
     { text: "Tired head? Come and rest.", button: "Book a visit", url: "https://example.com/book" },
     { text: "Look away from the screen for a moment. Find something green." },
   ],
-  every: 3,                           // a box after every third fall. 1 = after each one
+  every: 3,                           // words after every third fall. 1 = after each one
 
-  credit: true,                       // a small "made with oopsy.world". Keep it if you like the game
+  credit: true,                       // the tiny line at the bottom, "© Oopsy World · open source". Keep it if you like the game
 };
 // =================== END OF SETTINGS =====================

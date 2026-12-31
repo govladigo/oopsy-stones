@@ -11,49 +11,45 @@
 __CARD____SETTINGS__<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#F6EFE0">
 <style>
-@font-face{font-family:Pop;font-weight:700;src:url(data:font/woff2;base64,__FONT__) format("woff2")}
+@font-face{font-family:Pop;font-weight:400;src:url(data:font/woff2;base64,__FONT__) format("woff2")}
 :root{color-scheme:light;--k:.35;--ink:#2B2635;--soft:#6A6275;--on:#fff;--chip:rgba(255,255,255,.55);--bg:#F6EFE0}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Pop,system-ui,sans-serif;font-weight:700;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Pop,system-ui,sans-serif;font-weight:400;font-synthesis:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #ui{position:fixed;top:0;pointer-events:none;text-align:center}
-#say{position:absolute;top:calc(78px*var(--k));left:0;width:100%;margin:0;line-height:1.05;animation:pop .3s ease-out}
-#say.num{font-size:calc(288px*var(--k))}#say.oops{font-size:calc(232px*var(--k));padding-top:calc(22px*var(--k))}
-#sub{position:absolute;top:calc(384px*var(--k));left:0;width:100%;margin:0;font-size:max(15px,calc(54px*var(--k)));line-height:1.3;color:var(--soft);white-space:pre-line}
-#say.num+#sub{top:calc(362px*var(--k))}
+#top{position:absolute;top:calc(150px*var(--k));left:0;width:100%;padding:0 calc(70px*var(--k));display:flex;flex-direction:column;align-items:center;gap:calc(16px*var(--k))}
+#say,#sub{margin:0;font-weight:400;font-size:max(16px,calc(50px*var(--k)));line-height:1.45;color:var(--soft);white-space:pre-line}#say{animation:fade .5s ease-out}
+#say.big,#box p{margin:0;font-size:max(20px,calc(68px*var(--k)));line-height:1.4;color:var(--ink);text-wrap:balance}
+#box{animation:fade .9s .2s ease-out backwards}#box a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:max(16px,calc(50px*var(--k)));color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 button,#other,#lab{pointer-events:auto;font:inherit;color:var(--ink);cursor:pointer;border:0;background:none;touch-action:manipulation}
-#btns{position:absolute;bottom:calc(127px*var(--k));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:calc(22px*var(--k))}
-#main{background:var(--ink);color:var(--on);font-size:calc(74px*var(--k));height:calc(178px*var(--k));min-width:calc(610px*var(--k));border-radius:999px;animation:pop .3s ease-out}
-#send{background:#fff;color:#2B2635;font-size:max(16px,calc(53px*var(--k)));height:max(44px,calc(144px*var(--k)));padding:0 calc(46px*var(--k));border-radius:999px;white-space:nowrap;animation:pop .3s .12s ease-out backwards}
-#main:active,#send:active,#rail button:active{transform:scale(.95)}
-#new{position:absolute;top:100%;font-size:max(15px,calc(46px*var(--k)));min-height:44px;padding:0 20px;white-space:nowrap;color:var(--soft);text-decoration:underline;text-underline-offset:.2em}
-#rail{position:absolute;right:calc(39px*var(--k));bottom:calc(116px*var(--k));display:flex;flex-direction:column;gap:calc(38px*var(--k))}[data-state=friend] #rail{display:none}
-#rail button{width:max(46px,calc(150px*var(--k)));height:max(46px,calc(150px*var(--k)));padding:0;border-radius:50%;background:var(--chip);display:grid;place-items:center}
-#rail svg{width:52%;height:52%;fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linejoin:round}#like[aria-pressed=true] svg{fill:#E4573D;stroke:#E4573D;animation:beat .3s ease-out}
-#how{position:absolute;bottom:calc(537px*var(--k));transform:translate(-50%,50%);width:44px;height:44px;padding:0;display:grid;place-items:center}[data-state=friend] #how{bottom:calc(412px*var(--k))}#how svg{width:max(14px,calc(42px*var(--k)));height:auto;fill:none;stroke:var(--soft);stroke-width:2.4;stroke-linecap:round}
-#toast{position:absolute;left:50%;top:calc(620px*var(--k));transform:translateX(-50%);background:#2B2635;color:#fff;border-radius:999px;padding:10px 20px;font-size:15px;white-space:nowrap}
-#help{border:0;border-radius:28px;padding:26px 24px 18px;max-width:320px;background:#fff;color:#2B2635;text-align:center;font-size:18px;line-height:1.4}#help::backdrop{background:rgba(43,38,53,.45)}#help p{margin:0 0 18px}#help button{background:#2B2635;color:#fff;border-radius:999px;height:52px;padding:0 34px;font-size:19px}#other{display:block;margin-top:8px;padding:10px;font-size:16px;color:#6A6275}#lab{display:block;margin-top:0;padding:10px;font-size:16px;color:#6A6275}
-#back{background:var(--ink);color:var(--on);font-size:calc(74px*var(--k));height:calc(178px*var(--k));border-radius:999px;display:flex;align-items:center;justify-content:center;gap:calc(16px*var(--k));animation:pop .3s ease-out}#back span{margin-right:calc(18px*var(--k))}#back svg{width:calc(66px*var(--k));height:calc(66px*var(--k));fill:currentColor}#back .used{opacity:.28}#back:active{transform:scale(.95)}
-#btns.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(22px*var(--k));width:calc(660px*var(--k))}.two #back{grid-column:1/-1}.two #main{background:#fff;color:#2B2635;min-width:0;font-size:max(16px,calc(53px*var(--k)));height:max(44px,calc(144px*var(--k)))}.two #send{padding:0}
-#box{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(860px*var(--k));padding:calc(34px*var(--k)) calc(52px*var(--k));border-radius:calc(56px*var(--k));background:var(--chip);animation:fade .6s .3s ease-out backwards}#box p{margin:0;font-size:max(16px,calc(50px*var(--k)));line-height:1.35;text-wrap:balance}
-#box a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin-bottom:calc(-22px*var(--k));font-size:max(16px,calc(48px*var(--k)));color:var(--ink);text-decoration:underline;text-underline-offset:.25em}
-#site,#made{display:block;padding:10px;font-size:16px;color:#6A6275}#site{margin-top:8px;color:#2B2635}@keyframes fade{from{opacity:0}}
+#btns{position:absolute;bottom:calc(150px*var(--k));left:0;width:100%;display:flex;justify-content:center;align-items:flex-start;gap:calc(24px*var(--k));animation:fade .5s ease-out}
+#btns button{width:max(82px,calc(232px*var(--k)));padding:0;font-size:max(13px,calc(37px*var(--k)));line-height:1.3;color:var(--soft);white-space:nowrap}
+#btns svg{display:block;width:max(56px,calc(170px*var(--k)));height:max(56px,calc(170px*var(--k)));margin:0 auto 6px;padding:calc(max(56px,170px*var(--k))*.29);border-radius:50%;background:rgba(255,255,255,.72);fill:none;stroke:#3A3446;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#btns button:active svg{transform:scale(.94)}
+#btns.one svg{display:none}#btns.one #main{width:auto;min-width:calc(420px*var(--k));height:max(52px,calc(156px*var(--k)));padding:0 30px;border-radius:999px;background:rgba(255,255,255,.72);color:#2B2635;font-size:max(18px,calc(56px*var(--k)))}
+#foot{position:absolute;bottom:calc(24px*var(--k));left:0;width:100%;margin:0;font-size:12px;line-height:1.1;color:var(--soft)}
+#rail{position:absolute;right:calc(39px*var(--k));bottom:calc(116px*var(--k));display:flex;flex-direction:column;gap:calc(38px*var(--k))}[data-state=friend] #rail,[data-state=over] #to,[data-state=over] #like{display:none}[data-state=over] #rail{bottom:calc(465px*var(--k))}
+#rail button{width:max(46px,calc(140px*var(--k)));height:max(46px,calc(140px*var(--k)));padding:0;border-radius:50%;background:var(--chip);display:grid;place-items:center}#rail button:active{transform:scale(.95)}
+#rail svg{width:48%;height:48%;fill:none;stroke:var(--soft);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}#like[aria-pressed=true] svg{fill:#E4573D;stroke:#E4573D;animation:beat .3s ease-out}
+#how{position:absolute;bottom:calc(537px*var(--k));transform:translate(-50%,50%);width:44px;height:44px;padding:0;display:grid;place-items:center}[data-state=friend] #how{bottom:calc(412px*var(--k))}#how svg{width:max(15px,calc(42px*var(--k)));height:auto;fill:none;stroke:var(--soft);stroke-width:1.7;stroke-linecap:round}
+#toast{position:absolute;left:50%;top:calc(620px*var(--k));transform:translateX(-50%);background:rgba(255,255,255,.94);color:#2B2635;border-radius:999px;padding:10px 20px;font-size:15px;white-space:nowrap}
+#help{border:0;border-radius:28px;padding:28px 24px 18px;max-width:320px;background:#fff;color:#2B2635;text-align:center;font-size:17px;line-height:1.5}#help::backdrop{background:rgba(43,38,53,.28)}#help p{margin:0 0 16px;text-wrap:balance}#help button{background:#F0ECE4;color:#2B2635;border-radius:999px;height:50px;padding:0 34px;font-size:18px}
+#other,#lab,#site,#made,#source{display:block;padding:9px;font-size:15px;color:#6A6275}#help button+a:not([hidden]){margin-top:8px}#site{color:#2B2635}
+@keyframes fade{from{opacity:0}}
 @keyframes beat{50%{transform:scale(1.35)}}
 button:focus-visible{outline:3px solid #B9623B;outline-offset:4px}
-@keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.96)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Stone tower. Drag the stones from the bottom onto the tower."></canvas>
-<div id="ui"><button id="how" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.200v.1"/></svg></button><h1 id="say" aria-live="polite"></h1><p id="sub"></p>
-<div id="box" hidden><p></p><a target="_blank" rel="noopener"></a></div>
-<div id="btns" hidden><button id="back" hidden></button><button id="main"></button><button id="send">Send my tower</button><button id="new">New stones</button></div>
+<div id="ui"><button id="how" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.200v.1"/></svg></button><div id="top"><div id="box" hidden><p></p><a target="_blank" rel="noopener"></a></div><h1 id="say" aria-live="polite"></h1><p id="sub"></p></div>
+<div id="btns" hidden><button id="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.200-5.100"/><path d="M17.500 3v4.300h-4.300"/></svg><span></span></button><button id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4.500 11.500 9 16"/><path d="M5 11.500h9a5.500 5.500 0 0 1 0 8h-2"/></svg><span></span></button><button id="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4"/><path d="M5 12.500V19h14v-6.500"/></svg><span>Send</span></button><button id="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v13M5.500 12h13"/></svg><span>New stones</span></button></div>
+<p id="foot">© Oopsy World · open source</p>
 <div id="rail"><button id="like" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16 2.8 12.7 2.8 8.8 2.8 6 5 4 7.4 4 9.300 4 11 5 12 6.800 13 5 14.700 4 16.600 4 19 4 21.200 6 21.200 8.800 21.200 12.700 18 16 12 20.500Z"/></svg></button>
 <button id="talk" aria-label="What should we improve?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500C6.800 3.500 2.800 7 2.800 11.300c0 2.500 1.300 4.600 3.300 6L5.500 21l4-2.200c.8.200 1.600.300 2.500.300 5.200 0 9.200-3.500 9.200-7.800S17.200 3.500 12 3.500Z"/></svg></button>
-<button id="to" aria-label="Send to a friend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 4.500 21.500 12l-8 7.500v-4.300C8 15 5 16.500 2.500 20 3 13.500 7 9.300 13.500 8.800Z"/></svg></button></div>
+<button id="to" aria-label="Send to a friend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4"/><path d="M5 12.500V19h14v-6.500"/></svg></button></div>
 <div id="toast" role="status" hidden></div></div>
-<dialog id="help"><p>Drag the stone over the tower and let go.<br>If one touches the ground, it’s over.</p><p>Back gives you the last stone again.<br>Three times a game.</p><p>Tap the background to change it.<br>The lines breathe: in 4, out 6.</p><button>Got it</button><a id="other" href="/half?s=stones">Try another game</a><a id="lab" href="/lab/03?from=game">See our tower cartoon</a><a id="site" target="_blank" rel="noopener" hidden></a><a id="made" href="https://oopsy.world/stones" target="_blank" rel="noopener" hidden>made with oopsy.world</a></dialog>
+<dialog id="help"><p>Drag the stone over the tower and let go. If one touches the ground, it’s over.</p><p>Back gives you the last stone again. Three times a game.</p><p>Tap the background to change it. The lines breathe: in 4, out 6.</p><button>Got it</button><a id="other" href="/half?s=stones">Try another game</a><a id="lab" href="/lab/03?from=game">See our tower cartoon</a><a id="site" target="_blank" rel="noopener" hidden></a><a id="made" href="https://oopsy.world/stones" target="_blank" rel="noopener" hidden>made with oopsy.world</a><a id="source" href="https://github.com/govladigo/oopsy-stones" target="_blank" rel="noopener">open source: make your own</a></dialog>
 <script>__PLANCK__</script>
 <script>
 {

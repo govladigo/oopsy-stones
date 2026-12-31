@@ -23,7 +23,7 @@ function size() {
   k = Math.min(w / W, h / H); ox = (w - W * k) / 2;
   cv.width = w * d; cv.height = h * d; g.setTransform(k * d, 0, 0, k * d, ox * d, 0);
   groundY = H - 615; trayY = H - 262;
-  document.documentElement.style.setProperty('--k', k); $('ui').style.cssText = `left:${ox}px;width:${W * k}px;height:${H * k}px`; $('how').style.left = (W / 2 + (MY ? signW() / 2 + letter() * .2 : letter() * (3.33 + (GAME.wide || 0)))) * k + 'px';
+  document.documentElement.style.setProperty('--k', k); $('ui').style.cssText = `left:${ox}px;width:${W * k}px;height:${H * k}px`; $('how').style.left = (W / 2 + signW() / 2 + letter() * .2) * k + 'px';
 }
 function go(s) { state = s; tState = t; $('ui').dataset.state = s; if (s !== 'over') $('box').hidden = true; }
 
@@ -49,18 +49,15 @@ function back() {
 const again = () => friend ? start(friend.seed, friend.ed) : fresh();       // a friend's challenge keeps the same stones
 
 // ---------- words ----------
-function say(s, big) { const e = $('say'); if (e.textContent === s) return; e.textContent = s; e.className = big; e.style.animation = 'none'; e.offsetWidth; e.style.animation = ''; }
+function say(s, big = '') { const e = $('say'); if (e.textContent === s && e.className === big) return; e.textContent = s; e.className = big; e.style.animation = 'none'; e.offsetWidth; e.style.animation = ''; }
 const many = v => v + ' ' + (v === 1 ? GAME.one : GAME.many);
 function score() {
-  say(n ? String(n) : '', 'num');      // no records and no slogans: only how many stones lie. The stone itself shows what to do
+  say(n ? many(n) : '');              // no records and no slogans: only how many stones lie, small. The stone itself shows what to do
   $('sub').textContent = friend ? n > friend.n ? 'You beat your friend!' : 'friend ' + friend.n : '';
 }
-const PAW = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.200" rx="5.600" ry="4.600"/><ellipse cx="4.600" cy="10.800" rx="2.100" ry="2.900"/><ellipse cx="9.200" cy="6.200" rx="2.200" ry="3"/><ellipse cx="14.800" cy="6.200" rx="2.200" ry="3"/><ellipse cx="19.400" cy="10.800" rx="2.100" ry="2.900"/></svg>';
-const SEND0 = $('send').textContent, steps = b => b ? b + (b === 1 ? ' step back' : ' steps back') : '';
-function buttons(main, fn, send, small, undo) {
-  const left = BACKS - backs; $('btns').classList.toggle('two', !!undo); $('back').hidden = !undo; $('send').textContent = undo ? 'Send' : SEND0;
-  if (undo) { $('back').innerHTML = '<span>Back</span>' + [0, 1, 2].map(i => i < left ? PAW : PAW.replace('<svg', '<svg class="used"')).join(''); $('back').setAttribute('aria-label', `Back, ${left} left`); }
-  $('btns').hidden = !main; $('main').textContent = main || ''; $('send').hidden = !send; $('new').hidden = !small;
+const steps = b => b ? b + (b === 1 ? ' step back' : ' steps back') : '';
+function buttons(main, fn, send, small, undo) {      // light round buttons in a row: Again, Back, Send. The first screen of a friend has one word, Play
+  const left = BACKS - backs, one = main === 'Play'; $('btns').hidden = !main; $('btns').classList.toggle('one', one); $('main').querySelector('span').textContent = main || ''; $('back').hidden = !undo; $('back').querySelector('span').textContent = `Back, ${left} left`; $('send').hidden = !send; $('new').hidden = !small;
   const from = performance.now(), safe = f => () => { if (performance.now() - from > 350) { wake(); pluck(660); f(); } };      // the tap that dropped a stone must not press a button
   $('main').onclick = main ? safe(fn) : null; $('send').onclick = safe(share); $('new').onclick = safe(fresh); $('back').onclick = safe(back);
 }
@@ -82,7 +79,7 @@ async function share() {
   try { await navigator.clipboard.writeText(text + ' ' + url); toast('Link copied'); } catch { prompt('Copy the link', url); }
 }
 let gone; function toast(s) { const e = $('toast'); e.textContent = s; e.hidden = false; clearTimeout(gone); gone = setTimeout(() => { e.hidden = true; }, 2200); }
-function meet(f) { friend = f; drag = bee = null; buzz(0); go('friend'); say(String(f.n), 'num'); $('sub').textContent = `Your friend’s tower.\nSame ${GAME.many}. Can you beat it?` + (f.b ? `\n${steps(f.b)}` : ''); buttons('Play', () => start(f.seed, f.ed)); }
+function meet(f) { friend = f; drag = bee = null; buzz(0); go('friend'); say('Your friend’s tower', 'big'); $('sub').textContent = many(f.n) + (f.b ? ' · ' + steps(f.b) : '') + `\nSame ${GAME.many} for you.\nCan you beat it?`; buttons('Play', () => start(f.seed, f.ed)); }
 
 // ---------- drawing ----------
 const line = (q, close) => { g.beginPath(); q.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (close) g.closePath(); };
@@ -122,21 +119,18 @@ function landing(s) {
   g.restore();
 }
 const ease = u => (u = Math.min(1, Math.max(0, u)), u * u * (3 - 2 * u));
-const plinth = y => { g.fillStyle = look().ink; g.beginPath(); g.ellipse(W / 2, y + 5, 330, 9, 0, 0, 7); g.fill(); };
+const plinth = y => { const q = g.globalAlpha; g.globalAlpha = q * .16; g.fillStyle = look().ink; g.beginPath(); g.ellipse(W / 2, y + 5, 330, 9, 0, 0, 7); g.fill(); g.globalAlpha = q; };
 // the whole tower, small, on the left: how much has already grown. Paler when a stone is carried over it
 function whole() {
   const z = Math.min(.444, (groundY - 520) / Math.max(1, -world.topY())); g.save(); g.globalAlpha = small; g.translate(136, groundY); g.scale(z, z); g.translate(-W / 2, 0); plinth(0);
   for (const b of world.bodies) { const p = b.getPosition(); stone(b.stone, W / 2 + p.x * PX, p.y * PX, b.getAngle()); } g.restore();
 }
 // the address lives right under the tower: whoever makes a screenshot takes it along
-// somebody's own copy: the owner's name, and small under it where the game comes from (credit: false takes it away)
-const NAME = MY ? String(MY.name || '').slice(0, 40) : '', named = () => { g.font = `700 ${letter()}px Pop, sans-serif`; const w = g.measureText(NAME).width; return [w, Math.min(1, 720 / Math.max(1, w))]; }, signW = () => { const [w, z] = named(); return w * z; };
-function ownSign(y) {
-  const f = letter(), [, z] = named(); g.globalAlpha = 1; g.fillStyle = look().soft; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = `700 ${f * z}px Pop, sans-serif`; g.fillText(NAME, W / 2 - f * .65, y);
-  if (MY.credit !== false) { const q = Math.max(32, 11 / k); g.font = `700 ${q}px Pop, sans-serif`; g.fillText('made with oopsy.world', W / 2, y + 40); }
-}
-const letter = () => Math.max(44, 14 / k), sign = y => { if (MY) return ownSign(y); const f = letter(); g.globalAlpha = 1; g.fillStyle = look().soft; g.font = `700 ${f}px Pop, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(PACK ? 'oopsy.world/' + GAME.key : 'oopsy.world', W / 2 - f * .65, y); };      // a little to the left: (i) stands on the right, together they are in the middle
+// in somebody's own copy it is the owner's name. Where the game comes from stands at the very bottom (credit: false takes it away)
+const NAME = MY ? String(MY.name || '').slice(0, 40) : PACK ? 'oopsy.world/' + GAME.key : 'oopsy.world', named = () => { g.font = `400 ${letter()}px Pop, sans-serif`; const w = g.measureText(NAME).width; return [w, Math.min(1, 720 / Math.max(1, w))]; }, signW = () => { const [w, z] = named(); return w * z; };
+const letter = () => Math.max(42, 15 / k), sign = y => {
+  const f = letter(), [, z] = named(); g.globalAlpha = 1; g.fillStyle = look().soft; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `400 ${f * z}px Pop, sans-serif`; g.fillText(NAME, W / 2 - f * .65, y);      // a little to the left: (i) stands on the right, together they are in the middle
+};
 function draw() {
   const L = -ox / k - 5, full = innerWidth / k + 10; g.globalAlpha = 1; AIR.draw(g, still ? 0 : t, t, L, full, Math.max(H, innerHeight / k));
   if (state === 'friend') {           // the whole tower of a friend, smaller if it is tall
@@ -272,16 +266,16 @@ function tick(dt) {
 let roof = 520, falls = 0; const BOXES = MY && Array.isArray(MY.boxes) ? MY.boxes.filter(b => b && b.text) : [], EVERY = MY ? Math.max(1, Math.round(+MY.every) || 3) : 1;
 const web = u => /^(https?:|mailto:|tel:)/i.test(u) ? u : 'https://' + u;
 function box() {
-  roof = 520; if (!BOXES.length || falls++ % EVERY) return; const i = (+mem(GAME.key + '-box') || 0) % BOXES.length, b = BOXES[i], e = $('box'), a = e.querySelector('a'), from = performance.now(); mem(GAME.key + '-box', i + 1);
+  if (!BOXES.length || falls++ % EVERY) return; const i = (+mem(GAME.key + '-box') || 0) % BOXES.length, b = BOXES[i], e = $('box'), a = e.querySelector('a'), from = performance.now(); mem(GAME.key + '-box', i + 1);
   e.querySelector('p').textContent = String(b.text).slice(0, 80); a.hidden = !(b.button && b.url); if (!a.hidden) { a.textContent = String(b.button).slice(0, 24) + ' →'; a.href = web(String(b.url)); }
   a.onclick = q => { if (performance.now() - from < 600) q.preventDefault(); };      // the tap that dropped a stone must not open a page
-  e.hidden = false; const s = $('sub'); e.style.top = s.offsetTop + s.offsetHeight + 10 + 'px'; roof = (e.offsetTop + e.offsetHeight) / k + 40;
+  e.hidden = false;
 }
 function over() {
-  go('over'); say('Oopsy', 'oops'); tone(330, .12, .3); tone(247, .12, .5, 'sine', .16); if (!backs) count('end', Math.min(n, 99));      // the counter keeps clean towers, as before
+  go('over'); tone(330, .12, .3); tone(247, .12, .5, 'sine', .16); if (!backs) count('end', Math.min(n, 99));      // the counter keeps clean towers, as before
   const s = steps(backs);
-  $('sub').textContent = friend ? (n > friend.n ? `${many(n)}. You beat your friend!` : `${many(n)} · friend ${friend.n}`) + (s && '\n' + s) : n ? many(n) + (s && ' · ' + s) : s;
-  buttons('Again', again, n > 0, !!friend, n > 0 && backs < BACKS); box();
+  say([n && many(n), s].filter(Boolean).join(' · ')); $('sub').textContent = friend ? n > friend.n ? 'You beat your friend!' : 'friend ' + friend.n : '';      // no big word: the stones have said it already
+  buttons('Again', again, n > 0, !!friend, n > 0 && backs < BACKS); box(); const e = $('top'); roof = Math.max(400, (e.offsetTop + e.offsetHeight) / k + 50);
 }
 
 // ---------- like, talk, send: the same three in every game ----------
@@ -289,10 +283,10 @@ let liked = mem(GAME.key + '-like') === '1'; const heart = () => $('like').setAt
 $('like').onclick = () => { liked = !liked; mem(GAME.key + '-like', liked ? '1' : '0'); heart(); wake(); if (liked) pluck(880, .1); count('like', liked ? 1 : 0); };
 $('talk').onclick = () => { if (window.askUs) askUs(GAME.key, GAME.picks, ok => { if (ok) chime(); }); };
 $('to').onclick = share; $('how').onclick = () => $('help').showModal(); $('help').onclick = e => { if (e.target === $('help') || e.target.closest('button')) $('help').close(); }; $('other').hidden = !VOTE_URL;
+if (document.fonts) document.fonts.load('400 20px Pop').then(size, () => {}); if (PACK) $('foot').textContent = '© Oopsy World';
 if (MY) {                             // no counters and no letters to us in somebody's own copy: nothing is sent anywhere
   for (const i of ['like', 'talk', 'lab']) $(i).hidden = true;
-  if (MY.link) { $('site').hidden = false; $('site').textContent = NAME || MY.link; $('site').href = web(String(MY.link)); } $('made').hidden = MY.credit === false;
-  if (document.fonts) document.fonts.load('700 20px Pop').then(size, () => {});
+  if (MY.link) { $('site').hidden = false; $('site').textContent = NAME || MY.link; $('site').href = web(String(MY.link)); } $('foot').hidden = $('made').hidden = $('source').hidden = MY.credit === false;
 }
 
 AIR.start(mem(GAME.key + '-air')); let prev = 0, opened = false; const challenged = !!unpack(ASKED.get('t'));

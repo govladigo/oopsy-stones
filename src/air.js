@@ -27,7 +27,7 @@ const AIR = (() => {
     c.spots.forEach(([spot, thread], i) => {
       const o = PLACE[i], x = o.side < 0 ? left + o.x : left + width - o.x, y = o.y * H;
       edge(g, x, y, o.R * (1 + .045 * b), o, t, 0, v); g.fillStyle = spot; g.fill();
-      edge(g, x, y, o.R * (1.015 + .19 * b), o, t, .16 + .2 * b, v); g.strokeStyle = thread; g.stroke();
+      edge(g, x, y, o.R * (1.015 + .19 * b), o, t, .16 + .2 * b, v); g.strokeStyle = thread; const q = g.globalAlpha; g.globalAlpha = q * .4; g.stroke(); g.globalAlpha = q;      // pale: thin words stand over these lines
     });
   };
   const paint = () => { const c = SCENES[name]; for (const k of ['bg', 'ink', 'soft', 'on', 'chip']) document.documentElement.style.setProperty('--' + k, c[k]); };
