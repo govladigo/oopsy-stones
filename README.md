@@ -4,7 +4,7 @@ A tiny calm game. Stack the stones, breathe, don't let them fall.
 
 **Take it and make it yours**: your name, your colors, a few warm words for your people.
 
-[Play the original](https://oopsy.world/stones)
+[Try it with "Your Studio" on it](https://govladigo.github.io/oopsy-stones/) · [Play the original](https://oopsy.world/stones)
 
 ![The game with your name under the tower, and a small box after a fall](preview.png)
 
@@ -16,7 +16,17 @@ A tiny calm game. Stack the stones, breathe, don't let them fall.
 ## Make your own, no coding
 
 1. Download `index.html` and open it in any text editor.
-2. At the very top there is a block called **YOUR SETTINGS**. Change the words between the quotes:
+2. At the very top there are two blocks. Change the words, leave the rest as it is.
+
+   **How your link looks in a chat**
+
+   | What | Where |
+   |---|---|
+   | The bold line in Telegram, WhatsApp and others | `title` |
+   | The words under it | `description` |
+   | The picture. Ours works for everybody, you can leave it | `og:image` |
+
+   **Your settings**
 
    | What | Where |
    |---|---|
@@ -28,6 +38,8 @@ A tiny calm game. Stack the stones, breathe, don't let them fall.
 3. Save it and put the file on your website. That's all.
 
 No website? Fork this repository, change `index.html` right here, then open **Settings → Pages** and choose the `main` branch. GitHub gives you an address.
+
+For your own picture: 1200 × 630, put it next to the game and write its full address, starting with `https://`. Chats remember the old card for a while, that is normal.
 
 "Send to a friend" makes real links once the game is on a website. Opened from your computer, it only shows what the friend would see.
 
@@ -86,7 +98,7 @@ Write to Vlad: [threads.com/@tabatastyle](https://www.threads.com/@tabatastyle)
 
 ## For developers
 
-Change `settings.js` or anything in `src/`, then run `python build.py`. There is nothing to install.
+Change `settings.js`, `card.html` or anything in `src/`, then run `python build.py`. There is nothing to install.
 
 | File | What is inside |
 |---|---|

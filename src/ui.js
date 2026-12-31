@@ -289,7 +289,7 @@ $('like').onclick = () => { liked = !liked; mem(GAME.key + '-like', liked ? '1' 
 $('talk').onclick = () => { if (window.askUs) askUs(GAME.key, GAME.picks, ok => { if (ok) chime(); }); };
 $('to').onclick = share; $('how').onclick = () => $('help').showModal(); $('help').onclick = e => { if (e.target === $('help') || e.target.closest('button')) $('help').close(); }; $('other').hidden = !VOTE_URL;
 if (MY) {                             // no counters and no letters to us in somebody's own copy: nothing is sent anywhere
-  for (const i of ['like', 'talk', 'lab']) $(i).hidden = true; if (NAME) document.title = NAME + ': a calm stone stacking game';
+  for (const i of ['like', 'talk', 'lab']) $(i).hidden = true;
   if (MY.link) { $('site').hidden = false; $('site').textContent = NAME || MY.link; $('site').href = web(String(MY.link)); } $('made').hidden = MY.credit === false;
   if (document.fonts) document.fonts.load('700 20px Pop').then(size, () => {});
 }
