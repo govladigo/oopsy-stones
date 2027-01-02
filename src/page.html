@@ -2,7 +2,7 @@
 <!--
   Sleeping Stones. Copyright (c) 2026 Oopsy World, https://oopsy.world
   MIT License: use it, change it, sell it, but keep this note. Full text: https://opensource.org/license/mit
-  Want your own version made for you? Write to Vlad: https://www.threads.com/@tabatastyle or https://t.me/touchbyvlad
+  Want your own version made for you? Write to Vlad: https://www.threads.com/@govladigo or https://t.me/touchbyvlad
   Inside: planck.js, Copyright (c) Erin Catto, Ali Shakiba (MIT); Poppins, Copyright 2020 The Poppins Project Authors (SIL OFL 1.1, https://openfontlicense.org)
 -->
 <html lang="en">
@@ -45,11 +45,11 @@ button:focus-visible{outline:3px solid #B9623B;outline-offset:4px}
 <body>
 <canvas id="c" aria-label="Stone tower. Drag the stones from the bottom onto the tower."></canvas>
 <div id="ui"><button id="how" aria-label="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.200v.1"/></svg></button><div id="top"><div id="box" hidden><p></p><a target="_blank" rel="noopener"></a></div><h1 id="say" aria-live="polite"></h1><p id="sub"></p></div>
-<div id="btns" hidden><button id="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.200-5.100"/><path d="M17.500 3v4.300h-4.300"/></svg><span></span></button><button id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4.500 11.500 9 16"/><path d="M5 11.500h9a5.500 5.500 0 0 1 0 8h-2"/></svg><span></span></button><button id="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4"/><path d="M5 12.500V19h14v-6.500"/></svg><span>Send</span></button><button id="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v13M5.500 12h13"/></svg><span>New stones</span></button></div>
+<div id="btns" hidden><button id="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.200-5.100"/><path d="M17.500 3v4.300h-4.300"/></svg><span></span></button><button id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4.500 11.500 9 16"/><path d="M5 11.500h9a5.500 5.500 0 0 1 0 8h-2"/></svg><span></span></button><button id="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.400 5.200 21 12l-7.600 6.800v-4.100c-4.900 0-8 1.300-10.400 4.600.7-5.300 3.900-9.300 10.400-10.100Z"/></svg><span>Send</span></button><button id="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500v13M5.500 12h13"/></svg><span>New stones</span></button></div>
 <p id="foot">© Oopsy World · open source</p>
 <div id="rail"><button id="like" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16 2.8 12.7 2.8 8.8 2.8 6 5 4 7.4 4 9.300 4 11 5 12 6.800 13 5 14.700 4 16.600 4 19 4 21.200 6 21.200 8.800 21.200 12.700 18 16 12 20.500Z"/></svg></button>
 <button id="talk" aria-label="What should we improve?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500C6.800 3.500 2.800 7 2.800 11.300c0 2.500 1.300 4.600 3.300 6L5.500 21l4-2.200c.8.200 1.600.300 2.500.300 5.200 0 9.200-3.500 9.200-7.800S17.200 3.500 12 3.500Z"/></svg></button>
-<button id="to" aria-label="Send to a friend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4"/><path d="M5 12.500V19h14v-6.500"/></svg></button></div>
+<button id="to" aria-label="Send to a friend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.400 5.200 21 12l-7.600 6.800v-4.100c-4.900 0-8 1.300-10.400 4.600.7-5.300 3.900-9.300 10.400-10.100Z"/></svg></button></div>
 <div id="toast" role="status" hidden></div></div>
 <dialog id="help"><p>Drag the stone over the tower and let go. If one touches the ground, it’s over.</p><p>Back gives you the last stone again. Three times a game.</p><p>Tap the background to change it. The lines breathe: in 4, out 6.</p><button>Got it</button><div id="gift" hidden><p></p><a target="_blank" rel="noopener"></a></div><a id="other" href="/half?s=stones">Try another game</a><a id="lab" href="/lab/03?from=game">See our tower cartoon</a><a id="site" target="_blank" rel="noopener" hidden></a><p id="from">© <a href="https://oopsy.world" target="_blank" rel="noopener">Oopsy World</a> · <a href="https://github.com/govladigo/oopsy-stones" target="_blank" rel="noopener">open source</a></p></dialog>
 <script>__PLANCK__</script>

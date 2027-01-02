@@ -151,7 +151,7 @@ A small series works well too: "10 tips for your neck", one after each game.
 
 Tell us what you do and what you would like your people to read when the stones fall.
 
-Write to Vlad: [Threads @tabatastyle](https://www.threads.com/@tabatastyle) or [Telegram @touchbyvlad](https://t.me/touchbyvlad)
+Write to Vlad: [Threads @govladigo](https://www.threads.com/@govladigo) or [Telegram @touchbyvlad](https://t.me/touchbyvlad)
 
 ## For developers
 
